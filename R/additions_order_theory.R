@@ -381,3 +381,36 @@ compute_order_dimension <- function(poset, poset_context=NULL){
   result <- gurobi::gurobi(gurobi_model)
   # the minimal value of the binarry linear program is the minimal k such that the given partial order 'poset' cann be represented as the intersection of k linear orders (concretely the partial orders context[k,] with E[k]=1)
   return(result$objval)}
+
+
+
+compute_all_quasiorders <- function (n_items, names = (1:n_items), complemented, list) 
+{
+    perms <- gtools::permutations(n_items, n_items,repeats.allowed=TRUE)
+    colnames(perms) <- names
+    context <- compute_poset_scaling(perms, remove_full_columns = FALSE, 
+        complemented = FALSE)
+    fc <- fcaR::FormalContext$new(context)
+    fc$find_concepts()
+    ans <- t(as.matrix(fc$concepts$intents()))
+    index <- which(rowSums(ans) == ncol(ans))
+    ans <- ans[-index, ]
+    colnames(ans) <- colnames(context)
+    ans_list <- convert_fc_to_list_poset(ans, complemented = FALSE)
+    if (list) {
+        if (complemented) {
+            for (k in seq_len(nrow(ans))) {
+                ans_list[[k]] <- cbind(ans_list[[k]], 1 - ans_list[[k]])
+            }
+        }
+        return(ans_list)
+    }
+    if (!list) {
+        if (complemented) {
+            return(cbind(ans, 1 - ans))
+        }
+        else {
+            return(ans)
+        }
+    }
+}
