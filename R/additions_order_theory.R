@@ -396,7 +396,7 @@ compute_all_quasiorders <- function (n_items, names = (1:n_items), complemented,
     index <- which(rowSums(ans) == ncol(ans))
     ans <- ans[-index, ]
     colnames(ans) <- colnames(context)
-    ans_list <- convert_fc_to_list_poset(ans, complemented = FALSE)
+    ans_list <- ddandrda:::convert_fc_to_list_poset(ans, complemented = FALSE)
     if (list) {
         if (complemented) {
             for (k in seq_len(nrow(ans))) {
