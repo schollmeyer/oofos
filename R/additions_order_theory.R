@@ -393,8 +393,8 @@ compute_all_quasiorders <- function (n_items, names = (1:n_items), complemented,
     fc <- fcaR::FormalContext$new(context)
     fc$find_concepts()
     ans <- t(as.matrix(fc$concepts$intents()))
-    index <- which(rowSums(ans) == ncol(ans))
-    ans <- ans[-index, ]
+    #index <- which(rowSums(ans) == ncol(ans))
+    #ans <- ans[-index, ]
     colnames(ans) <- colnames(context)
     ans_list <- ddandrda:::convert_fc_to_list_poset(ans, complemented = FALSE)
     if (list) {
