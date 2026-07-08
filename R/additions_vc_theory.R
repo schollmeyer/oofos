@@ -219,7 +219,7 @@ compute_extent_vc_dimension <- function(context, additional_constraint = TRUE) {
   result$modelsense <- "max"
   result$lb <- rep(0, n_rows + n_cols)
   result$ub <- rep(1, n_rows + n_cols)
-  result$vtypes <- c(rep("B", n_rows), rep("B", n_cols))
+  result$vtype <- c(rep("B", n_rows), rep("B", n_cols))
   result$obj <- c(rep(1, n_rows), rep(0, n_cols))
 
   result$A <- rbind(

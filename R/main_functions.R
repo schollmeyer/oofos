@@ -761,7 +761,7 @@ get_auto_conceptual_scaling <- function(data_matrix,print_scalings=TRUE) {
 
 
 ### TODO: description
-ranking_scaling <- function(X,remove.full.columns=TRUE){ #Funktion zum begrifflichen Skalieren von Ranking Daten in Ranking Notation
+ranking_scaling <- function(X,remove.full.columns=FALSE,threshold=0){ #Funktion zum begrifflichen Skalieren von Ranking Daten in Ranking Notation
   m <- dim(X)[1]
   n <- dim(X)[2]
   NAMES <- rep("",n^2)
@@ -770,7 +770,7 @@ ranking_scaling <- function(X,remove.full.columns=TRUE){ #Funktion zum begriffli
   for(k in (1:m)){
     for(l1 in (1:n)){
       for(l2 in (1:n)){
-        temp[l1,l2] <- (X[k,l1] <= X[k,l2])*1  ##  setzt eine eins fall Rang von item l1 kleinergleich rang von l2 ist (Für Datenpunkt k)
+        temp[l1,l2] <- (X[k,l1]+threshold <= X[k,l2])*1  ##  setzt eine eins fall Rang von item l1 kleinergleich rang von l2 ist (Für Datenpunkt k)
       }
     }
     ans[k,] <- as.vector(t(temp))
@@ -785,7 +785,7 @@ ranking_scaling <- function(X,remove.full.columns=TRUE){ #Funktion zum begriffli
   colnames(ans) <- NAMES
   if(remove.full.columns){
     i <- which(colSums(ans)==m)
-    ans <- ans[,-i]
+    if(length(i)>0){ans <- ans[,-i]}
   }
   return(ans)}
 
