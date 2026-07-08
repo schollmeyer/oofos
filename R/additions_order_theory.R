@@ -388,7 +388,7 @@ compute_all_quasiorders <- function (n_items, names = (1:n_items), complemented,
 {
     perms <- gtools::permutations(n_items, n_items,repeats.allowed=TRUE)
     colnames(perms) <- names
-    context <- compute_poset_scaling(perms, remove_full_columns = FALSE, 
+    context <- ddandrda:::compute_poset_scaling(perms, remove_full_columns = FALSE, 
         complemented = FALSE)
     fc <- fcaR::FormalContext$new(context)
     fc$find_concepts()
