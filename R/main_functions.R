@@ -192,34 +192,34 @@ optimize_on_context_extents <- function(context,
   jj <- which(I != 0 & J != 0)
 
   ###  setze je nach Methode gewisse Variablen als binaer
-  vtypes <- rep("C", n_rows + n_cols)
+  vtype <- rep("C", n_rows + n_cols)
   if (binary_variables == "afap") {
     if (length(gen_index) <= min(n_rows, n_cols)) {
-      vtypes[gen_index] <- "B"
+      vtype[gen_index] <- "B"
     }
     if (length(gen_index) > min(n_rows, n_cols) & n_rows <= n_cols) {
-      vtypes[(1:n_rows)] <- "B"
+      vtype[(1:n_rows)] <- "B"
     }
     if (length(gen_index) > min(n_rows, n_cols) & n_cols <= n_rows) {
-      vtypes[-(1:n_rows)] <- "B"
+      vtype[-(1:n_rows)] <- "B"
     }
   }
 
   if (binary_variables == "sd") {
     if (n_rows <= n_cols) {
-      vtypes[(1:n_rows)] <- "B"
+      vtype[(1:n_rows)] <- "B"
     } else {
-      vtypes[-(1:n_rows)] <- "B"
+      vtype[-(1:n_rows)] <- "B"
     }
   }
 
   if (binary_variables == "allgen") {
-    vtypes[gen_index] <- "B"
-    vtypes[-(1:n_rows)] <- "B"
+    vtype[gen_index] <- "B"
+    vtype[-(1:n_rows)] <- "B"
   }
 
   if (binary_variables == "all") {
-    vtypes <- rep("B", n_rows + n_cols)
+    vtype <- rep("B", n_rows + n_cols)
   }
 
   if (!(binary_variables %in% c("afap", "sd", "allgen", "all"))) {
@@ -234,7 +234,7 @@ optimize_on_context_extents <- function(context,
     modelsense = "max", lb = lb, ub = ub,
     obj = c(objective, rep(0, n_cols)),
     ext_obj = objective, intent_obj = rep(0, n_cols),
-    n_rows = n_rows, n_cols = n_cols, vtypes = vtypes,
+    n_rows = n_rows, n_cols = n_cols, vtype = vtype,
     n_constr = t, context = context, start=start
   ))
 }
@@ -860,33 +860,33 @@ k_extent_opt_b=function(X,gen_index=seq_len(nrow(X)),objective,binary_variables=
   if(length(idx)>0){lb[idx]=1}
 
   ###  setze je nach Methode gewisse Variablen als binaer
-  vtypes=rep("C",m+n)
+  vtype=rep("C",m+n)
   if(binary_variables=="afap"){
     if(length(gen_index)<=min(m,n)){
-      vtypes[gen_index]="B"
+      vtype[gen_index]="B"
     }
     if(length(gen_index)>min(m,n) & m<=n){
-      vtypes[(1:m)]="B"
+      vtype[(1:m)]="B"
     }
     if(length(gen_index)>min(m,n) & n<=m){
-      vtypes[-(1:m)]="B"
+      vtype[-(1:m)]="B"
     }
   }
 
   if(binary_variables=="sd"){
     if(m<=n){
-      vtypes[(1:m)]="B"
+      vtype[(1:m)]="B"
     }
-    else{vtypes[-(1:m)]="B"}
+    else{vtype[-(1:m)]="B"}
   }
 
   if(binary_variables=="allgen"){
-    vtypes[gen.index]="B"
-    vtypes[-(1:m)]="B"
+    vtype[gen.index]="B"
+    vtype[-(1:m)]="B"
   }
 
   if(binary_variables=="all"){
-    vtypes=rep("B",m+n)
+    vtype=rep("B",m+n)
   }
 
   if(  !(binary_variables %in% c("afap","sd","allgen","all"))){print("invalid argument for binary.variabes")}
@@ -896,10 +896,10 @@ k_extent_opt_b=function(X,gen_index=seq_len(nrow(X)),objective,binary_variables=
   sense=c(sense[(1:t)],"<")
   ##Über vtypes nochmalnachdenken:
 
-  vtypes[(1:m)]="C"
-  vtypes[-(1:m)]="B"
+  vtype[(1:m)]="C"
+  vtype[-(1:m)]="B"
 
-  return(list(A=as.simple_triplet_matrix(A),rhs=rhs,sense=sense,modelsense="max",lb=lb,ub=ub,obj=c(objective,rep(0,n)),ext.obj=objective,intent.obj=rep(0,n),m=m,n=n,n_rows=nrow(X),n_cols=ncol(X),vtypes=vtypes,n.constr=t,context=X))}
+  return(list(A=as.simple_triplet_matrix(A),rhs=rhs,sense=sense,modelsense="max",lb=lb,ub=ub,obj=c(objective,rep(0,n)),ext.obj=objective,intent.obj=rep(0,n),m=m,n=n,n_rows=nrow(X),n_cols=ncol(X),vtype=vtype,n.constr=t,context=X))}
 
 
 
