@@ -401,8 +401,8 @@ incidence <<- incidence
 }
 
 
-##Trial:#' Perform a starshaped subgroup discovery
-#'
+##Trial:  
+#' Perform a starshaped subgroup discovery
 #' @description 'discover_starshaped_subgroups' performs a starshaped subgroup
 #' discovery, see Schollmeyer et al. 2023. An objective function (e.g., the
 #' Shapiro- Piatetsky quality function) is maximized over the family of all
