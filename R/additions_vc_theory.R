@@ -726,7 +726,7 @@ enumerate_ufg_premises <- function(whole_context, n_row_context,
                                    print_progress = TRUE) {
   # compute list of porders (this is only needed for the function
   # test_ufg_porder)
-  data_list <- ddandrda::convert_context_to_list(
+  data_list <- ddandrda:::convert_fc_to_list_poset(
     whole_context[
       seq_len(n_row_context),
       seq_len(ncol(whole_context) / 2)
