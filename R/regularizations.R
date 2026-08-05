@@ -126,7 +126,7 @@ test <- function(model,context_distances,threshold,K_max){
   result$lb <- c(result$lb,rep(0,K))
   result$ub <- c(result$ub,rep(1,K))
   result$obj <- c(result$obj,rep(0,K))
-  result$vtypes <- c(result$vtypes,rep("B",K))
+  result$vtype <- c(result$vtype,rep("B",K))
   result$genconmax <- genconmax
   result$groups <- coloring[[2]]
   result$n_groups=coloring[[1]]
@@ -162,7 +162,7 @@ test2 <- function(model,context_distances,threshold,K_max){
   result$lb <- c(result$lb,rep(0,K))
   result$ub <- c(result$ub,rep(1,K))
   result$obj <- c(result$obj,rep(0,K))
-  result$vtypes <- c(result$vtypes,rep("B",K))
+  result$vtype <- c(result$vtype,rep("B",K))
   result$genconmax <- genconmax
   result$groups <- coloring
   result$n_groups=K
@@ -273,7 +273,7 @@ compute_maximal_clique <- function (context, additional_constraint = FALSE)
   result$modelsense <- "max"
   result$lb <- rep(0, n_rows + n_cols)
   result$ub <- rep(1, n_rows + n_cols)
-  result$vtypes <- c(rep("B", n_rows), rep("B", n_cols))
+  result$vtype <- c(rep("B", n_rows), rep("B", n_cols))
   result$obj <- c(rep(1, n_rows), rep(0, n_cols))
   result$A <- rbind(result$A, c(rep(1, n_rows), rep(0, n_cols)),
                     c(rep(0, n_rows), rep(1, n_cols)), rep(1, n_rows + n_cols))
