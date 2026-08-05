@@ -696,10 +696,10 @@ test_explicitly_ufg_p_order <- function(subset, p_order_context,
 #' @param whole_context is the whole context that describes the whole space of
 #' complemented partial orders.
 #'
-#' For the implementation with 'test_ufg_porder' as a test function for checking
+#' For the implementation with 'test_ufg_poset' as a test function for checking
 #' ufg-candidates it is not needed to supply the whole context of all partial
 #' orders, instead it is enough to supply only the orders obtained in the data
-#' sample. Currently the implementation uses 'test_ufg_porder'
+#' sample. Currently the implementation uses 'test_ufg_poset'
 #'
 #' For the implementation with 'test_explicitly_ufg_p_order' as a test function
 #' for checking ufg-candidates it is needed to supply the context of all
@@ -725,7 +725,7 @@ test_explicitly_ufg_p_order <- function(subset, p_order_context,
 enumerate_ufg_premises <- function(whole_context, n_row_context,
                                    print_progress = TRUE) {
   # compute list of porders (this is only needed for the function
-  # test_ufg_porder)
+  # test_ufg_poset)
   data_list <- ddandrda:::convert_fc_to_list_poset(
     whole_context[
       seq_len(n_row_context),
@@ -853,9 +853,9 @@ if(sum(subset)>=2){
 
 
         # This would be the line if one would use the direct function
-        # test_ufg_porder for testing the ufg-property.
+        # test_ufg_poset for testing the ufg-property.
         if (sum(subset_new) == 1 |
-          ddandrda::test_ufg_porder(data_list[which(subset_new == 1)]) == TRUE) {
+          ddandrda::test_ufg_poset(data_list[which(subset_new == 1)]) == TRUE) {
           subset_new_index <- which(subset_new == 1)
           # store ufg set in list result
           result[[counter]] <<- subset_new_index
