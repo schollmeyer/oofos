@@ -228,7 +228,7 @@ compute_width_milp <- function(incidence){
   n_rows <- nrow(incidence)
   diag(incidence) <- 0
   model <- list(A=array(0,c(n_rows,n_rows)), rhs=rep(1,n_rows),
-                sense=rep("<=",n_rows),vtypes=rep("B",n_rows),
+                sense=rep("<=",n_rows),vtype=rep("B",n_rows),
                 obj=rep(1,n_rows),modelsense="max")
   for(k in seq_len(n_rows)){
     model$A[k,which(incidence[k,]==1)]=1
