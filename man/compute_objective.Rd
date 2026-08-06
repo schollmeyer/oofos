@@ -8,7 +8,8 @@ compute_objective(
   dat,
   target,
   target_class,
-  weights = rep(1, length(dat[[target]]))
+  weights = rep(1, length(dat[[target]])),
+  type = "Kolmogorov_Smirnov"
 )
 }
 \arguments{

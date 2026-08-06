@@ -8,7 +8,8 @@ optimize_on_context_extents(
   context,
   gen_index = seq_len(nrow(context)),
   objective,
-  binary_variables = "afap"
+  binary_variables = "afap",
+  start_solution = FALSE
 )
 }
 \arguments{

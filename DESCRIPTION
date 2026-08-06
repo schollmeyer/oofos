@@ -13,6 +13,7 @@ Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Imports: 
+    ddandrda,
     dplyr,
     fastmatch,
     fcaR,
@@ -27,6 +28,6 @@ Imports:
     stats,
     vegan,
     withr
-RoxygenNote: 7.2.3
+RoxygenNote: 7.3.3
 Remotes: 
     tidyverse/ggplot2

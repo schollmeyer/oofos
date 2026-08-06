@@ -10,10 +10,10 @@ enumerate_ufg_premises(whole_context, n_row_context, print_progress = TRUE)
 \item{whole_context}{is the whole context that describes the whole space of
 complemented partial orders.
 
-For the implementation with 'test_ufg_porder' as a test function for checking
+For the implementation with 'test_ufg_poset' as a test function for checking
 ufg-candidates it is not needed to supply the whole context of all partial
 orders, instead it is enough to supply only the orders obtained in the data
-sample. Currently the implementation uses 'test_ufg_porder'
+sample. Currently the implementation uses 'test_ufg_poset'
 
 For the implementation with 'test_explicitly_ufg_p_order' as a test function
 for checking ufg-candidates it is needed to supply the context of all

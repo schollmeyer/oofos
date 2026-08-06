@@ -14,7 +14,13 @@ has to be a squared matrix.}
 The transitive hull of the relation matrix relation_mat
 }
 \description{
-'compute_transitive_hull' returns a 0-1-matrix which represents the
+This function is based on code that is part of the master thesis
+Blocher, Hannah (2020). A Supremum Type Test Statistic for  Distributional
+Tests: An Analysis in the Context of VC Theory, Partially Spatial Data and
+Regularization. LMU Munich
+
+
+compute_transitive_hull' returns a 0-1-matrix which represents the
 order-pairs given by the transitivity property of a partial order
 }
 \examples{

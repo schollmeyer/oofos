@@ -4,10 +4,13 @@
 \alias{compute_width}
 \title{Compute the width of a partiallyordered set}
 \usage{
-compute_width(incidence)
+compute_width(incidence, quotient_order = TRUE)
 }
 \arguments{
 \item{incidence}{square incidence matrix with 0-1 entries}
+
+\item{quotient_order}{logical If true, before computing the width,
+the quotient relation of the relation incidence is computet}
 }
 \value{
 a list with entry width that gives the width of the poset.

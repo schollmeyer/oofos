@@ -5,7 +5,12 @@
 \title{Compute a statistical significance test for an optimization over context
 extents}
 \usage{
-compute_extent_optim_test(model, n_rep = 1000, plot_progress = TRUE)
+compute_extent_optim_test(
+  model,
+  n_rep = 10000,
+  plot_progress = TRUE,
+  params = list(outputflag = 1, timelimit = Inf)
+)
 }
 \arguments{
 \item{n_rep}{is the number of permutations in the observation-randomization
