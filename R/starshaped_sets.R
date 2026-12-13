@@ -605,7 +605,7 @@ discover_starshaped_subgroups_recompute <- function(ssd_result, objective) {
 }
 
 
-discover_starshaped_subgroups_h0 <- function(ssd_result, indexs =seq_len(ssd_result$star)),params =
+discover_starshaped_subgroups_h0 <- function(ssd_result, indexs =seq_len(ssd_result$star),params =
                                                list(outputflag = 0)) {
   v <- rep(0, length(ssd_result$star))
   v[indexs] <- sample(ssd_result$models[[1]]$obj[indexs])
