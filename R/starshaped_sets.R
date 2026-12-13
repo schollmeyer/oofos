@@ -605,9 +605,10 @@ discover_starshaped_subgroups_recompute <- function(ssd_result, objective) {
 }
 
 
-discover_starshaped_subgroups_h0 <- function(ssd_result, params =
+discover_starshaped_subgroups_h0 <- function(ssd_result, indexs =seq_len(ssd_result$star)),params =
                                                list(outputflag = 0)) {
-  v <- sample(ssd_result$models[[1]]$obj)
+  v <- rep(0, length(ssd_result$star))
+  v[indexs] <- sample(ssd_result$models[[1]]$obj[indexs])
 
   result <- -Inf
   for (k in seq_len(length(ssd_result$models))) {
@@ -644,7 +645,7 @@ discover_starshaped_subgroups_h0 <- function(ssd_result, params =
 #'
 #'
 #' @export
-compute_starshaped_distr_test <- function(ssd_result, n_rep = 1000,
+compute_starshaped_distr_test <- function(ssd_result, indexs <- seq_len(length(ssd_result$star)), n_rep = 1000,
                                           plot_progress = TRUE) {
   if (n_rep <= 2) {
     print("Be serious!")
@@ -652,7 +653,7 @@ compute_starshaped_distr_test <- function(ssd_result, n_rep = 1000,
   }
   objvalues <- rep(0, n_rep)
   for (k in seq_len(n_rep)) {
-    objvalues[k] <- discover_starshaped_subgroups_h0(ssd_result)
+    objvalues[k] <- discover_starshaped_subgroups_h0(ssd_result,indexs)
     x <- objvalues[seq_len(k)]
     p_value <- mean(x >= ssd_result$objval)
     if (k > 2) {
