@@ -645,7 +645,7 @@ discover_starshaped_subgroups_h0 <- function(ssd_result, indexs =seq_len(ssd_res
 #'
 #'
 #' @export
-compute_starshaped_distr_test <- function(ssd_result, indexs <- seq_len(length(ssd_result$star)), n_rep = 1000,
+compute_starshaped_distr_test <- function(ssd_result, indexs = seq_len(length(ssd_result$star)), n_rep = 1000,
                                           plot_progress = TRUE) {
   if (n_rep <= 2) {
     print("Be serious!")
