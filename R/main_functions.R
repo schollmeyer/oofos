@@ -327,7 +327,7 @@ optim_on_context_extents_h0 <- function(model, params =
 #'
 #' TODO : whole description
 #'
-#' @description 'compute_starshaped_distr_test' performs a statistical
+#' @description 'compute_extent_optim_test' performs a statistical
 #' significance test to assess if the largest differences of relative
 #' frequencies over all starshaped subgroups that was found in a starshaped
 #' subgroup discovery is statistically significantly diefferent from zero.
